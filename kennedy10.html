@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kennedy Banda – English Tutoring</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+
+        header {
+            background: #1e88e5;
+            color: #fff;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .lang-switch {
+            margin-top: 10px;
+        }
+
+        .lang-switch button {
+            background: #fff;
+            color: #1e88e5;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin: 0 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .photo-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .photo-box img {
+            width: 70%;
+            max-width: 260px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        section {
+            padding: 18px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e3e6ef;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: #1e88e5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #e3e6ef;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1 id="title">Soukromé doučování angličtiny</h1>
+
+        <div class="lang-switch">
+            <button onclick="setLang('cs')">CZ</button>
+            <button onclick="setLang('en')">EN</button>
+        </div>
+    </header>
+
+    <!kennedy.png>
+    <section class="photo-box">
+        <img src="kennedy.png" alt="Kennedy Banda">
+    </section>
+
+    <!-- O SLUŽBĚ -->
+    <section>
+        <h2 id="about-title">O službě</h2>
+        <div class="card" id="about-text">
+            Nabízím individuální doučování anglického jazyka a konverzaci pro začátečníky i pokročilé.
+            Pomohu s gramatikou, slovní zásobou, výslovností i sebevědomím při mluvení.
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section>
+        <h2 id="contact-title">Kontakt</h2>
+        <div class="card" id="contact-text">
+            <strong>WhatsApp:</strong> 
+            <a href="https://wa.me/260977314390">+260 977 314 390</a><br><br>
+
+            <strong>Adresa:</strong><br>
+            Kennedy Banda<br>
+            c/o Ms. Lillian Ngoma<br>
+            Chainama Hills Hospital<br>
+            P.O. Box 30043<br>
+            Lusaka, Zambia<br>
+
+            <a class="btn" href="https://wa.me/260977314390">📩 Kontaktovat přes WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- CENÍK -->
+    <section>
+        <h2 id="price-title">Ceník</h2>
+        <div class="card" id="price-text">
+            <strong>350–450 Kč / 60 min</strong><br>
+            Online lekce přes WhatsApp nebo Messenger.
+        </div>
+    </section>
+
+    <footer>
+        © <span id="year"></span> Kennedy Banda – English Tutoring
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const content = {
+        cs: {
+            title: "Soukromé doučování angličtiny",
+            aboutTitle: "O službě",
+            aboutText: "Nabízím individuální doučování anglického jazyka a konverzaci pro začátečníky i pokročilé. Pomohu s gramatikou, slovní zásobou, výslovností i sebevědomím při mluvení.",
+            contactTitle: "Kontakt",
+            priceTitle: "Ceník",
+            priceText: "<strong>350–450 Kč / 60 min</strong><br>Online lekce přes WhatsApp nebo Messenger."
+        },
+        en: {
+            title: "Private English Tutoring",
+            aboutTitle: "About the Service",
+            aboutText: "I offer individual English tutoring and conversation practice for beginners and advanced learners. I help with grammar, vocabulary, pronunciation, and speaking confidence.",
+            contactTitle: "Contact",
+            priceTitle: "Pricing",
+            priceText: "<strong>€15–€20 / 60 min</strong><br>Online lessons via WhatsApp or Messenger."
+        }
+    };
+
+    function setLang(lang) {
+        document.getElementById("title").textContent = content[lang].title;
+        document.getElementById("about-title").textContent = content[lang].aboutTitle;
+        document.getElementById("about-text").innerHTML = content[lang].aboutText;
+        document.getElementById("contact-title").textContent = content[lang].contactTitle;
+        document.getElementById("price-title").textContent = content[lang].priceTitle;
+        document.getElementById("price-text").innerHTML = content[lang].priceText;
+    }
+</script>
+
+</body>
+</html>
